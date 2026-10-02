@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="piston-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff59d"/>
+      <stop offset="35%" stop-color="#ffd700"/>
+      <stop offset="70%" stop-color="#ff9800"/>
+      <stop offset="100%" stop-color="#e65100"/>
+    </linearGradient>
+    <radialGradient id="bg-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2a1b3d"/>
+      <stop offset="70%" stop-color="#141419"/>
+      <stop offset="100%" stop-color="#0a0a0d"/>
+    </radialGradient>
+    <linearGradient id="route-shield" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e0e0e0"/>
+    </linearGradient>
+  </defs>
+  <!-- Fundo circular escuro com borda neon vermelha/dourada -->
+  <rect width="512" height="512" rx="128" fill="url(#bg-glow)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="none" stroke="#e52521" stroke-width="12" opacity="0.8"/>
+  <rect x="28" y="28" width="456" height="456" rx="100" fill="none" stroke="#ffd700" stroke-width="3" opacity="0.6"/>
+
+  <!-- Asas do Troféu da Taça Pistão -->
+  <path d="M 120 210 C 60 160, 40 260, 140 300 C 130 260, 140 230, 160 220 Z" fill="url(#piston-gold)" stroke="#ffb300" stroke-width="4"/>
+  <path d="M 392 210 C 452 160, 472 260, 372 300 C 382 260, 372 230, 352 220 Z" fill="url(#piston-gold)" stroke="#ffb300" stroke-width="4"/>
+
+  <!-- Pistão Central do Troféu -->
+  <!-- Topo do Pistão -->
+  <ellipse cx="256" cy="150" rx="80" ry="24" fill="#fff59d"/>
+  <path d="M 176 150 L 176 270 Q 176 320 256 340 Q 336 320 336 270 L 336 150 Z" fill="url(#piston-gold)" stroke="#ffd700" stroke-width="6"/>
+
+  <!-- Ranhuras do Pistão (Anéis de compressão) -->
+  <line x1="184" y1="180" x2="328" y2="180" stroke="#b26a00" stroke-width="6"/>
+  <line x1="184" y1="200" x2="328" y2="200" stroke="#b26a00" stroke-width="6"/>
+  <line x1="184" y1="220" x2="328" y2="220" stroke="#b26a00" stroke-width="6"/>
+
+  <!-- Emblema Rota 66 / 95 no Troféu -->
+  <path d="M 230 250 L 282 250 L 276 295 L 256 308 L 236 295 Z" fill="#b71c1c" stroke="#ffffff" stroke-width="3"/>
+  <text x="256" y="280" font-family="'Impact', sans-serif" font-size="24" font-style="italic" fill="#ffffff" text-anchor="middle">95</text>
+
+  <!-- Haste e Base do Troféu -->
+  <path d="M 236 340 L 230 400 L 282 400 L 276 340 Z" fill="#ffd54f" stroke="#b26a00" stroke-width="3"/>
+  <!-- Pedestal octogonal preto e dourado -->
+  <polygon points="180,440 332,440 360,460 152,460" fill="#212121" stroke="#ffd700" stroke-width="4"/>
+  <rect x="190" y="400" width="132" height="40" rx="4" fill="#37474f" stroke="#ffd700" stroke-width="3"/>
+  <text x="256" y="426" font-family="'Impact', sans-serif" font-size="16" fill="#ffd700" text-anchor="middle" letter-spacing="2">PISTON CUP</text>
+
+  <!-- Estrelas brilhantes -->
+  <polygon points="120,110 126,126 142,128 130,140 134,156 120,148 106,156 110,140 98,128 114,126" fill="#ffffff"/>
+  <polygon points="390,110 396,126 412,128 400,140 404,156 390,148 376,156 380,140 368,128 384,126" fill="#ffffff"/>
+</svg>

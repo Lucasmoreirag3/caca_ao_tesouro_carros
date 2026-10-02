@@ -1,0 +1,18 @@
+{
+  "name": "Caça ao Tesouro: Radiator Springs - Os Carros",
+  "short_name": "Carros Tesouro",
+  "description": "Aventura investigativa e caça ao tesouro na Rota 66 inspirada em Os Carros da Pixar",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d1117",
+  "theme_color": "#e52521",
+  "icons": [
+    {
+      "src": "/public/assets/icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

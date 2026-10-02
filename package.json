@@ -1,0 +1,18 @@
+{
+  "name": "caca-ao-tesouro-carros",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Caça ao Tesouro - Tema Os Carros (Disney Pixar) - Desafio de Inovação SeaWeb SENAI Roberto Mange",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.4"
+  }
+}

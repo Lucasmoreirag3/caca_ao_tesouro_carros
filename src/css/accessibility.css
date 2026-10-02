@@ -1,0 +1,104 @@
+/**
+ * Acessibilidade e WCAG AA
+ * Atende aos Critérios de Avaliação (Página 7 do PDF):
+ * - Navegação por teclado
+ * - Uso adequado de ARIA
+ * - Conformidade WCAG AA (Contraste e Foco Visível)
+ */
+
+/* Indicador de Foco Visível e Acessível para Teclado */
+:focus-visible {
+  outline: 3px solid var(--color-neon-gold) !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.8) !important;
+}
+
+/* Remover contornos feios apenas no clique com mouse se :focus-visible for suportado */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Redução de Movimento (Acessibilidade para Usuários Sensíveis a Movimento) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .map-pin--disponivel .pin-body {
+    animation: none !important;
+  }
+
+  .map-pin--disponivel .pin-pulse {
+    display: none !important;
+  }
+
+  .btn-glow::after {
+    display: none !important;
+  }
+
+  .map-character-token {
+    transition: none !important;
+  }
+}
+
+/* Modo de Alto Contraste (Windows High Contrast Mode) */
+@media (forced-colors: active) {
+  .btn-primary, .btn-secondary, .btn-outline {
+    border: 2px solid ButtonText;
+  }
+
+  .map-pin .pin-body {
+    border: 3px solid ButtonText;
+  }
+
+  .clue-item {
+    border: 2px solid CanvasText;
+  }
+}
+
+/* Ajustes de Responsividade para Desktop e Tablet (Requisito 9) */
+@media (max-width: 1024px) {
+  .site-header {
+    padding: 0.6rem 1rem;
+  }
+
+  .brand-subtitle {
+    display: none;
+  }
+
+  .map-location-dock {
+    padding: 0.85rem 1rem;
+  }
+
+  .dock-description {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-brand .brand-title {
+    font-size: 1rem;
+  }
+
+  .hud-char-text {
+    display: none;
+  }
+
+  .home-actions-bar {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .home-actions-bar .btn {
+    width: 100%;
+  }
+
+  .enigma-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
