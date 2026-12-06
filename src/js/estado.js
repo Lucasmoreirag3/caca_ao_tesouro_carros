@@ -1,10 +1,5 @@
-/**
- * Gerenciador de Estado Global e Persistência Local (LocalStorage)
- * Atende ao Requisito 4.7 (Salvamento Automático) do documento SENAI.
- */
-
-import { LOCATIONS } from './locations.js';
-import { CHARACTERS } from './characters.js';
+import { LOCATIONS } from './locais.js';
+import { CHARACTERS } from './personagens.js';
 
 const STORAGE_KEY = 'caca_ao_tesouro_carros_save_v1';
 
@@ -13,25 +8,29 @@ export class GameState {
     this.listeners = [];
     this.resetToDefaults();
     this.loadFromStorage();
+
+    if (this.data.timerRunning && !this.data.gameCompleted) {
+      this.startTimer();
+    }
   }
 
   resetToDefaults() {
     this.data = {
       characterId: 'mcqueen',
-      currentLocationId: 1, // Local selecionado/focado
-      activeScreen: 'home', // home, tutorial, map, quiz, inventory, enigma, victory
+      currentLocationId: 1, 
+      activeScreen: 'home', 
       startTime: Date.now(),
       elapsedSeconds: 0,
       timerRunning: false,
       locations: LOCATIONS.map(loc => ({
         id: loc.id,
-        status: loc.id === 1 ? 'disponivel' : 'bloqueado', // disponivel, bloqueado, em_andamento, concluido
+        status: loc.id === 1 ? 'disponivel' : 'bloqueado', 
         quizRespondido: false,
         tentativasQuiz: 0,
         tesouroColetado: false,
-        pistaStatus: 'bloqueada' // bloqueada, incompleta, completa
+        pistaStatus: 'bloqueada' 
       })),
-      // Pistas na ordem atual do inventário (para reordenação drag & drop)
+      
       inventoryClueOrder: [1, 2, 3, 4, 5],
       enigmaFinalResolvido: false,
       enigmaSlotArrangement: [null, null, null, null, null],
@@ -63,9 +62,26 @@ export class GameState {
   loadFromStorage() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        this.data = { ...this.data, ...parsed };
+      if (!saved) return;
+
+      const parsed = JSON.parse(saved);
+      if (!parsed || typeof parsed !== 'object') return;
+
+      const defaultLocations = this.data.locations;
+      const savedLocations = Array.isArray(parsed.locations) ? parsed.locations : [];
+      const locations = defaultLocations.map(defaultLocation => {
+        const savedLocation = savedLocations.find(item => item.id === defaultLocation.id);
+        return savedLocation ? { ...defaultLocation, ...savedLocation } : { ...defaultLocation };
+      });
+
+      this.data = { ...this.data, ...parsed, locations };
+      this.normalizeLocationProgress();
+
+      if (!Array.isArray(this.data.inventoryClueOrder) || this.data.inventoryClueOrder.length !== 5) {
+        this.data.inventoryClueOrder = [1, 2, 3, 4, 5];
+      }
+      if (!Array.isArray(this.data.enigmaSlotArrangement) || this.data.enigmaSlotArrangement.length !== 5) {
+        this.data.enigmaSlotArrangement = [null, null, null, null, null];
       }
     } catch (e) {
       console.warn('Erro ao restaurar do LocalStorage:', e);
@@ -77,14 +93,15 @@ export class GameState {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (!saved) return false;
       const parsed = JSON.parse(saved);
-      // Tem progresso se algum ponto foi concluído ou tempo decorrido > 0
-      return parsed.locations.some(l => l.status === 'concluido' || l.tesouroColetado) || parsed.elapsedSeconds > 10;
+      const locations = Array.isArray(parsed.locations) ? parsed.locations : [];
+      return locations.some(l => l.status === 'concluido' || l.tesouroColetado) || parsed.elapsedSeconds > 10;
     } catch {
       return false;
     }
   }
 
   resetGame() {
+    this.stopTimer();
     localStorage.removeItem(STORAGE_KEY);
     this.resetToDefaults();
     this.data.startTime = Date.now();
@@ -122,12 +139,10 @@ export class GameState {
     if (this._timerInterval) clearInterval(this._timerInterval);
   }
 
-  // Obter status de um local
   getLocationState(id) {
     return this.data.locations.find(l => l.id === id);
   }
 
-  // Abrir / focar em um local no mapa
   selectLocation(id) {
     const locState = this.getLocationState(id);
     if (!locState || locState.status === 'bloqueado') return false;
@@ -140,7 +155,6 @@ export class GameState {
     return true;
   }
 
-  // Responder Quiz de um local
   answerQuiz(locationId, isCorrect) {
     const locState = this.getLocationState(locationId);
     if (!locState) return false;
@@ -153,12 +167,12 @@ export class GameState {
       locState.pistaStatus = 'completa';
       locState.status = 'concluido';
 
-      // Desbloquear próximo ponto sequencial
       const nextLocation = this.data.locations.find(l => l.id === locationId + 1);
       if (nextLocation && nextLocation.status === 'bloqueado') {
         nextLocation.status = 'disponivel';
       }
 
+      this.normalizeLocationProgress();
       this.data.score += Math.max(100 - (locState.tentativasQuiz - 1) * 25, 25);
       this.notify();
       return true;
@@ -168,19 +182,16 @@ export class GameState {
     }
   }
 
-  // Reordenar pistas no inventário
   reorderInventory(newOrder) {
     this.data.inventoryClueOrder = [...newOrder];
     this.notify();
   }
 
-  // Atualizar slots de montagem do Enigma Final
   setEnigmaSlots(slots) {
     this.data.enigmaSlotArrangement = [...slots];
     this.notify();
   }
 
-  // Concluir Enigma Final
   completeEnigma() {
     this.data.enigmaFinalResolvido = true;
     this.data.gameCompleted = true;
@@ -188,27 +199,69 @@ export class GameState {
     this.notify();
   }
 
-  // Total de tesouros coletados
   getCollectedTreasuresCount() {
     return this.data.locations.filter(l => l.tesouroColetado).length;
   }
 
-  // Total de pistas coletadas completas
   getCollectedCluesCount() {
     return this.data.locations.filter(l => l.pistaStatus === 'completa').length;
   }
 
-  // Verifica se todos os 5 locais foram concluídos
   areAllLocationsCompleted() {
     return this.data.locations.every(l => l.status === 'concluido');
   }
 
-  // Formatador de tempo amigável (MM:SS)
   getFormattedTime() {
     const s = this.data.elapsedSeconds;
     const mins = Math.floor(s / 60);
     const secs = s % 60;
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  }
+
+  normalizeLocationProgress() {
+    if (!Array.isArray(this.data.locations)) return;
+
+    this.data.locations.forEach((location, index) => {
+      if (location.status === 'concluido' || location.tesouroColetado || location.quizRespondido) {
+        location.status = 'concluido';
+        location.tesouroColetado = true;
+        location.quizRespondido = true;
+        location.pistaStatus = 'completa';
+      }
+    });
+
+    for (let i = 0; i < this.data.locations.length; i++) {
+      const location = this.data.locations[i];
+
+      if (i === 0) {
+        if (location.status !== 'concluido' && location.status !== 'em_andamento') {
+          location.status = 'disponivel';
+        }
+        continue;
+      }
+
+      const previous = this.data.locations[i - 1];
+      const previousCompleted = previous.status === 'concluido' || previous.tesouroColetado || previous.quizRespondido;
+
+      if (previousCompleted) {
+        if (location.status !== 'concluido') {
+          location.status = location.status === 'em_andamento' ? 'em_andamento' : 'disponivel';
+        }
+      } else if (location.status !== 'concluido') {
+        location.status = 'bloqueado';
+        location.quizRespondido = false;
+        location.tesouroColetado = false;
+        location.pistaStatus = 'bloqueada';
+      }
+    }
+
+    const selected = this.data.locations.find(location => location.id === this.data.currentLocationId);
+    if (!selected || selected.status === 'bloqueado') {
+      const firstAvailable = this.data.locations.find(location => location.status !== 'bloqueado') || this.data.locations[0];
+      this.data.currentLocationId = firstAvailable.id;
+    }
+
+    this.saveToStorage();
   }
 }
 

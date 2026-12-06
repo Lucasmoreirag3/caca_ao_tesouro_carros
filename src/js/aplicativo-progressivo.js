@@ -1,8 +1,3 @@
-/**
- * Gerenciador de PWA e Monitoramento de Conexão Online/Offline
- * Atende ao Conteúdo Formativo do SENAI: "PWA" e "Estados da Interface: Aplicação Online/Offline"
- */
-
 class PWAManager {
   constructor() {
     this.isOnline = navigator.onLine;
@@ -13,7 +8,6 @@ class PWAManager {
   }
 
   init() {
-    // Monitor de rede
     window.addEventListener('online', () => {
       this.isOnline = true;
       this.notify();
@@ -24,21 +18,22 @@ class PWAManager {
       this.notify();
     });
 
-    // PWA Install Prompt
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      this.deferredPrompt = e;
-      this.notify();
-    });
+    window.addEventListener('load', async () => {
+      if (!('serviceWorker' in navigator)) return;
 
-    // Registrar Service Worker
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch((err) => {
-          console.log('Registro do Service Worker falhou (esperado em modo dev):', err);
+      if (import.meta.env.DEV) {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(registrations.map(registration => registration.unregister()));
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(key => caches.delete(key)));
+        }
+      } else {
+        navigator.serviceWorker.register('/trabalhador-servico.js').catch((err) => {
+          console.warn('Falha ao registrar Service Worker:', err);
         });
-      });
-    }
+      }
+    });
   }
 
   subscribe(listener) {

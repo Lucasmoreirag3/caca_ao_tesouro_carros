@@ -1,16 +1,9 @@
-/**
- * Sistema de Áudio Sintetizado via Web Audio API
- * Efeitos sonoros imersivos de motor, aceleração, cliques, derrapagem e vitória.
- * Não depende de arquivos externos, garantindo funcionamento offline (PWA) 100% confiável.
- */
-
 class SoundSystem {
   constructor() {
     this.ctx = null;
     this.isMuted = false;
     this.hasInteracted = false;
 
-    // Carregar preferência salva
     const saved = localStorage.getItem('caca_carros_sound_muted');
     if (saved !== null) {
       this.isMuted = saved === 'true';
@@ -36,7 +29,6 @@ class SoundSystem {
     return this.isMuted;
   }
 
-  // Som de clique no botão
   playClick() {
     if (this.isMuted) return;
     this.init();
@@ -59,7 +51,6 @@ class SoundSystem {
     osc.stop(this.ctx.currentTime + 0.08);
   }
 
-  // Ronco do motor / Aceleração temática
   playEngineRev() {
     if (this.isMuted) return;
     this.init();
@@ -85,13 +76,11 @@ class SoundSystem {
     osc.stop(now + 0.55);
   }
 
-  // Derrapagem de pneus / Drift
   playDrift() {
     if (this.isMuted) return;
     this.init();
     if (!this.ctx) return;
 
-    // Gerador de ruído para som de cascalho/pneu
     const bufferSize = this.ctx.sampleRate * 0.35;
     const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
     const data = buffer.getChannelData(0);
@@ -118,13 +107,12 @@ class SoundSystem {
     noise.start();
   }
 
-  // Som de acerto / Descoberta de pista (Acorde Triunfal)
   playSuccess() {
     if (this.isMuted) return;
     this.init();
     if (!this.ctx) return;
 
-    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+    const notes = [523.25, 659.25, 783.99, 1046.50];
     notes.forEach((freq, idx) => {
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
@@ -144,7 +132,6 @@ class SoundSystem {
     });
   }
 
-  // Som de erro no quiz
   playError() {
     if (this.isMuted) return;
     this.init();
@@ -168,19 +155,18 @@ class SoundSystem {
     osc.stop(now + 0.25);
   }
 
-  // Fanfarra épica da Taça Pistão (Tela de Conclusão)
   playVictoryFanfare() {
     if (this.isMuted) return;
     this.init();
     if (!this.ctx) return;
 
     const melody = [
-      { f: 523.25, d: 0.15 }, // C5
-      { f: 659.25, d: 0.15 }, // E5
-      { f: 783.99, d: 0.15 }, // G5
-      { f: 1046.50, d: 0.45 }, // C6
-      { f: 880.00, d: 0.2 }, // A5
-      { f: 1046.50, d: 0.7 }  // C6
+      { f: 523.25, d: 0.15 },
+      { f: 659.25, d: 0.15 },
+      { f: 783.99, d: 0.15 },
+      { f: 1046.50, d: 0.45 },
+      { f: 880.00, d: 0.2 },
+      { f: 1046.50, d: 0.7 }
     ];
 
     let current = this.ctx.currentTime;

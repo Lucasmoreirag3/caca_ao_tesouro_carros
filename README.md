@@ -78,7 +78,7 @@ Após concluir todos os 5 marcos e colecionar as 5 relíquias:
 | **Semântica HTML5** | Formativo | Concluído | Uso correto de `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`. |
 | **Geolocalização** | Formativo | Concluído | Módulo SeaWeb GPS Radar usando `navigator.geolocation` com cálculo de distância Haversine até a Rota 66. |
 | **Drag and Drop** | Formativo | Concluído | API Nativa HTML5 Drag and Drop com feedback visual de arrasto e dropzones. |
-| **PWA (Progressive Web App)**| Formativo | Concluído | `manifest.webmanifest`, `sw.js` com cache offline e badge de status de conexão (*Online* / *Offline*). |
+| **PWA (Progressive Web App)**| Formativo | Concluído | `manifest.webmanifest`, `trabalhador-servico.js` com cache offline e badge de status de conexão (*Online* / *Offline*). |
 | **Acessibilidade (WCAG AA)** | Avaliação | Concluído | Navegação fluida por teclado (`Tab`, setas, `Enter`), `aria-live`, contrastes adequados e `prefers-reduced-motion`. |
 | **Desktop & Tablet** | Requisito | Concluído | Layout 100% responsivo e touch-friendly otimizado para telas maiores. |
 
@@ -88,7 +88,7 @@ Após concluir todos os 5 marcos e colecionar as 5 relíquias:
 
 - **HTML5 Semântico:** Estrutura clara, acessível e otimizada para SEO.
 - **CSS3 Puro (Vanilla CSS):** Variáveis de cores, layouts em CSS Grid & Flexbox, efeitos de glassmorphism e animações fluidas sem frameworks pesados.
-- **JavaScript Moderno (ES6+):** Arquitetura orientada a módulos (`state.js`, `characters.js`, `locations.js`, `inventory.js`, `enigma.js`, `geolocation.js`, `audio.js`, `pwa.js`).
+- **JavaScript Moderno (ES6+):** Arquitetura orientada a módulos (`estado.js`, `personagens.js`, `locais.js`, `inventario.js`, `enigmas.js`, `geolocalizacao.js`, `som.js`, `aplicativo-progressivo.js`).
 - **Web Audio API:** Sintetizador de áudio procedural para sons de motor, cliques, derrapagem e fanfarras de vitória sem necessidade de arquivos externos de áudio.
 - **Canvas Confetti:** Efeitos visuais dinâmicos de celebração no pódio.
 - **Vite:** Ferramenta de build ultrarrápida e servidor de desenvolvimento moderno.

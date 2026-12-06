@@ -1,11 +1,3 @@
-/**
- * Acessibilidade e WCAG AA
- * Atende aos Critérios de Avaliação (Página 7 do PDF):
- * - Navegação por teclado
- * - Uso adequado de ARIA
- * - Conformidade WCAG AA (Contraste e Foco Visível)
- */
-
 /* Indicador de Foco Visível e Acessível para Teclado */
 :focus-visible {
   outline: 3px solid var(--color-neon-gold) !important;

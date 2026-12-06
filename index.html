@@ -7,20 +7,18 @@
   <meta name="theme-color" content="#e52521" />
   <title>Caça ao Tesouro: A Grande Aventura em Radiator Springs • Os Carros</title>
 
-  <!-- PWA Manifest & Favicon -->
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="icon" type="image/svg+xml" href="/public/assets/icon.svg" />
-  <link rel="apple-touch-icon" href="/public/assets/icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/public/assets/icone.svg" />
+  <link rel="apple-touch-icon" href="/public/assets/icone.svg" />
 
-  <!-- CSS Stylesheets -->
-  <link rel="stylesheet" href="/src/css/style.css" />
-  <link rel="stylesheet" href="/src/css/components.css" />
-  <link rel="stylesheet" href="/src/css/animations.css" />
-  <link rel="stylesheet" href="/src/css/accessibility.css" />
+  <link rel="stylesheet" href="/src/css/estilo.css" />
+  <link rel="stylesheet" href="/src/css/componentes.css" />
+  <link rel="stylesheet" href="/src/css/animacoes.css" />
+  <link rel="stylesheet" href="/src/css/acessibilidade.css" />
+  <link rel="stylesheet" href="/src/css/fase-inventario.css" />
 </head>
 <body>
   <div id="app">
-    <!-- Header / Painel de Bordo Superior (HUD) -->
     <header class="site-header" role="banner">
       <div class="header-brand" id="brand-home-link" tabindex="0" role="link" aria-label="Ir para a página inicial da Aventura Radiator Springs">
         <div class="route66-mini-shield" aria-hidden="true">
@@ -33,9 +31,7 @@
         </div>
       </div>
 
-      <!-- Controles de Painel de Bordo -->
       <nav class="header-controls" aria-label="Painel de Bordo e Navegação">
-        <!-- Botão de Trocar Personagem -->
         <button type="button" class="hud-pilot-pill" id="hud-character-btn" aria-haspopup="dialog" aria-label="Trocar Piloto Atual">
           <div class="hud-char-avatar"></div>
           <div class="hud-char-text">
@@ -45,52 +41,42 @@
           <span class="hud-char-swap-hint">🔁 Trocar</span>
         </button>
 
-        <!-- Cronômetro de Corrida -->
         <div class="hud-timer" title="Tempo de Expedição" aria-label="Tempo decorrido">
           ⏱️ <span id="hud-timer-display" class="timer-digits">00:00</span>
         </div>
 
-        <!-- Atalho Rápido para o Mapa -->
         <button type="button" class="hud-btn" id="hud-map-btn" aria-label="Ir para o Mapa da Rota 66" title="Mapa da Rota 66">
           🗺️ <span class="btn-text-desktop">Mapa</span>
         </button>
 
-        <!-- Contador e Atalho do Inventário -->
         <button type="button" class="hud-btn" id="hud-inventory-btn" aria-label="Abrir Caixa de Ferramentas e Inventário de Pistas" title="Inventário de Pistas">
           🎒 <span class="btn-text-desktop">Pistas:</span> <strong id="hud-clue-count">0/5</strong>
         </button>
 
-        <!-- Radar GPS SeaWeb (Geolocalização) -->
         <button type="button" class="hud-btn" id="hud-gps-btn" aria-label="Abrir Radar GPS da Rota 66" title="Radar GPS SeaWeb">
           🛰️ <span class="btn-text-desktop">GPS</span>
         </button>
 
-        <!-- Som Mute/Unmute -->
         <button type="button" class="hud-btn" id="hud-sound-btn" aria-label="Silenciar som" title="Efeitos Sonoros">
           🔊
         </button>
 
-        <!-- Indicador Online / Offline (PWA) -->
         <div id="network-status-badge" class="status-pill network-pill is-online" role="status" aria-live="polite">
-          <span class="dot"></span> Online
+          <span class="dot" aria-hidden="true"></span>
+          <span class="network-label">Online</span>
         </div>
 
-        <!-- Reiniciar Jogo -->
         <button type="button" class="hud-btn" id="hud-reset-btn" aria-label="Reiniciar Aventura" title="Reiniciar do zero">
           ↺
         </button>
       </nav>
     </header>
 
-    <!-- Área de Telas Dinâmicas -->
     <main id="main-content" role="main">
-      <!-- Telas injetadas dinamicamente via app.js -->
     </main>
 
-    <!-- Contêiner de Modais Acessíveis -->
     <div id="modal-container" aria-live="polite"></div>
 
-    <!-- Rodapé Institucional -->
     <footer class="site-footer" role="contentinfo">
       <div class="footer-left">
         <span class="senai-logo-tag">SENAI</span>
@@ -104,7 +90,6 @@
     </footer>
   </div>
 
-  <!-- Script Principal com Suporte a Módulos ES6 -->
-  <script type="module" src="/src/js/app.js"></script>
+  <script type="module" src="/src/js/aplicativo.js"></script>
 </body>
 </html>

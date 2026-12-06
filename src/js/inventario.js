@@ -1,16 +1,6 @@
-/**
- * Módulo de Inventário de Pistas e Tesouros
- * Atende ao Requisito 4.5 (Inventário de Pistas OBR):
- * - Visualizar pistas coletadas
- * - Reorganizar pistas via Drag and Drop nativo
- * - Reordenação por teclado e acessibilidade ARIA (WCAG AA)
- * - Estados das pistas: Bloqueada, Incompleta, Completa
- * - Preparação para o Enigma Final (DES)
- */
-
-import { LOCATIONS } from './locations.js';
-import { gameState } from './state.js';
-import { sounds } from './audio.js';
+import { LOCATIONS } from './locais.js';
+import { gameState } from './estado.js';
+import { sounds } from './som.js';
 
 let draggedClueId = null;
 
@@ -74,7 +64,6 @@ export function renderInventory(container) {
     `;
   }).join('');
 
-  // Render dos Tesouros Coletados
   const treasuresHtml = LOCATIONS.map(loc => {
     const state = locationsState.find(l => l.id === loc.id);
     const collected = state && state.tesouroColetado;
@@ -108,22 +97,24 @@ export function renderInventory(container) {
         </div>
       </div>
 
-      <!-- Live region para acessibilidade do leitor de tela -->
-      <div id="inventory-aria-announcer" class="sr-only" aria-live="polite" role="status"></div>
+      <div
+        id="inventory-aria-announcer"
+        class="sr-only"
+        aria-live="polite"
+        role="status"
+      ></div>
 
       <div class="inventory-layout">
-        <!-- Coluna de Pistas com Drag & Drop -->
         <div class="inventory-section clues-section">
           <div class="section-badge-header">
-            <h4>Organização das Pistas (Arraste ou use os botões)</h4>
-            <span class="tip-pill">💡 Dica: Arraste os cards para alterar a ordem</span>
+            <h4>Organização das Pistas</h4>
+            <span class="tip-pill">Arraste ou use as setas</span>
           </div>
           <ul class="clues-list" id="clues-drag-list" role="list">
             ${cluesHtml}
           </ul>
         </div>
 
-        <!-- Coluna de Tesouros Coletados -->
         <div class="inventory-section treasures-section">
           <div class="section-badge-header">
             <h4>Coleção de Relíquias de Radiator Springs</h4>
@@ -135,7 +126,6 @@ export function renderInventory(container) {
         </div>
       </div>
 
-      <!-- Rodapé de Ação: Preparar Enigma Final -->
       <div class="inventory-footer">
         ${allCompleted ? `
           <div class="ready-enigma-banner">
@@ -165,6 +155,8 @@ export function renderInventory(container) {
 function attachInventoryEvents(container) {
   const list = container.querySelector('#clues-drag-list');
   const announcer = container.querySelector('#inventory-aria-announcer');
+
+  if (!list) return; // Protegendo contra ausência da lista
 
   // Drag and Drop Nativo HTML5
   const items = list.querySelectorAll('.clue-item.is-draggable');
@@ -280,6 +272,9 @@ function updateOrderAndAnnounce(newOrder, movedClueId, newIndex) {
     renderInventory(container);
     // Restaurar foco no item movido
     const newItem = container.querySelector(`[data-clue-id="${movedClueId}"]`);
-    if (newItem) newItem.focus();
+    if (newItem) {
+      newItem.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => newItem.focus(), 300);
+    }
   }
 }

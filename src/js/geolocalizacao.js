@@ -1,10 +1,3 @@
-/**
- * Módulo de Geolocalização (SeaWeb Radar & GPS da Rota 66)
- * Atende ao Conteúdo Formativo do SENAI: "Geolocalização"
- * Integra navigator.geolocation e calcula distâncias reais usando a fórmula de Haversine.
- */
-
-// Coordenadas reais de Radiator Springs (baseada em Peach Springs, Rota 66, Arizona)
 export const RADIATOR_SPRINGS_COORDS = {
   lat: 35.5327,
   lng: -113.4326,
@@ -21,7 +14,6 @@ class GeolocationManager {
     this.hasPermission = false;
   }
 
-  // Obter localização real do usuário
   async requestUserLocation() {
     return new Promise((resolve) => {
       if (!('geolocation' in navigator)) {
@@ -62,9 +54,8 @@ class GeolocationManager {
     });
   }
 
-  // Fórmula de Haversine para cálculo de distância em km
   calculateDistanceKm(lat1, lon1, lat2, lon2) {
-    const R = 6371; // Raio da Terra em km
+    const R = 6371;
     const dLat = this.deg2rad(lat2 - lat1);
     const dLon = this.deg2rad(lon2 - lon1);
     const a =
@@ -79,7 +70,6 @@ class GeolocationManager {
     return deg * (Math.PI / 180);
   }
 
-  // Retorna coordenadas ativas (reais ou simuladas de Radiator Springs)
   getActiveCoordinates() {
     if (this.userCoords) {
       return {

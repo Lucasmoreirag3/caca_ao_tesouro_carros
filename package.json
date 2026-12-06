@@ -5,9 +5,9 @@
   "description": "Caça ao Tesouro - Tema Os Carros (Disney Pixar) - Desafio de Inovação SeaWeb SENAI Roberto Mange",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --port 5175",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview --port 5175"
   },
   "devDependencies": {
     "vite": "^6.0.0"

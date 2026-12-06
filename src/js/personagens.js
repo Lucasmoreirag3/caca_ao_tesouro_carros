@@ -1,8 +1,3 @@
-/**
- * Definição dos Personagens do Universo "Os Carros" (Disney Pixar)
- * Inclui metadados, cores temáticas, frases marcantes e avatares SVG estilizados.
- */
-
 export const CHARACTERS = [
   {
     id: 'mcqueen',

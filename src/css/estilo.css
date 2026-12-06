@@ -1,9 +1,3 @@
-/**
- * Core Design System & Global Styles
- * Tema "Os Carros" (Disney Pixar) - Radiator Springs / Rota 66
- * Estilo visual: Neon Desert Sunset, Tarmac & Chrome, Glassmorphism Premium
- */
-
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Racing+Sans+One&display=swap');
 
 :root {
@@ -142,6 +136,7 @@ body {
   letter-spacing: 0.5px;
   background: linear-gradient(90deg, #ff4d4d, #ffd700);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   line-height: 1.2;
 }

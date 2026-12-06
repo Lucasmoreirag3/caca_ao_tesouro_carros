@@ -1,20 +1,15 @@
-/**
- * Definição dos Pontos da Aventura em Radiator Springs (Rota 66)
- * Conforme Requisitos 4.1, 4.2, 4.3, 4.4, 4.5, 5 do documento SENAI.
- */
-
 export const LOCATIONS = [
   {
     id: 1,
     name: "Café V8 da Flo",
     subtitle: "O Ponto de Encontro Mais Quente da Rota 66",
-    x: 16, // % no mapa visual
+    x: 16,
     y: 72,
     icon: "☕",
     themeColor: "#00e5ff",
     bgPattern: "flo-neon",
     description: "Flo serve o combustível mais refinado dos Estados Unidos sob luminosos de neon art déco. Aqui começam as maiores amizades e as pistas sobre o passado glorioso da Rota 66.",
-    status: "disponivel", // disponivel, bloqueado, em_andamento, concluido
+    status: "disponivel",
     tesouro: {
       id: "tesouro-1",
       nome: "Frasco de Octanagem Suprema da Flo",
@@ -51,7 +46,7 @@ export const LOCATIONS = [
       ordemCorreta: 1,
       titulo: "1ª Sabedoria de Radiator Springs",
       fragmento: "A JORNADA VALE MAIS QUE A LINHA DE CHEGADA",
-      status: "bloqueada", // bloqueada, incompleta, completa
+      status: "bloqueada",
       dica: "A primeira regra dos viajantes da Rota 66."
     },
     coordenadas: { lat: 35.5312, lng: -113.4290, altitude: "1.450m" }
@@ -260,7 +255,7 @@ export const LOCATIONS = [
 ];
 
 export const FINAL_ENIGMA_CONFIG = {
-  codigoCofre: "51-66-95", // 51 (Doc Hudson), 66 (Rota 66), 95 (Relâmpago McQueen)
+  codigoCofre: "51-66-95",
   slotsCount: 5,
   titulo: "O Grande Cofre da Taça Pistão de Radiator Springs",
   subtitulo: "Organize as 5 Sabedorias na ordem cronológica de honra e acione a ignição mestra dos Campeões.",

@@ -1,16 +1,7 @@
-/**
- * Módulo do Enigma Final (O Grande Cofre da Taça Pistão)
- * Atende ao Requisito 4.6 (Enigma Final OBR):
- * - Área para montagem da solução
- * - Drag and Drop ou seleção de encaixe das 5 sabedorias
- * - Painel de ignição mecânica dos Campeões (51 - 66 - 95)
- * - Validação da resposta com feedback em tempo real
- */
-
-import { LOCATIONS, FINAL_ENIGMA_CONFIG } from './locations.js';
-import { gameState } from './state.js';
-import { sounds } from './audio.js';
-import { getCharacterById } from './characters.js';
+import { LOCATIONS, FINAL_ENIGMA_CONFIG } from './locais.js';
+import { gameState } from './estado.js';
+import { sounds } from './som.js';
+import { getCharacterById } from './personagens.js';
 
 let draggedPieceId = null;
 

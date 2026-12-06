@@ -1,8 +1,3 @@
-/**
- * Animações e Micro-Interações Dinâmicas
- * Tema "Os Carros" - Efeitos de corrida, neons pulsantes e transições suaves.
- */
-
 @keyframes shine-sweep {
   0% { transform: translateX(-100%) rotate(30deg); }
   30%, 100% { transform: translateX(100%) rotate(30deg); }
